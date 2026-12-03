@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS tickets (
+  id SERIAL PRIMARY KEY,
+  title TEXT NOT NULL,
+  priority TEXT NOT NULL
+);

@@ -1,0 +1,11 @@
+groups:
+  - name: helpdesk-lab
+    rules:
+      - alert: HighTicketReadErrorRate
+        expr: sum(rate(helpdesk_requests_total{status=~"5.."}[1m])) / sum(rate(helpdesk_requests_total[1m])) > 0.20
+        for: 20s
+        labels:
+          severity: warning
+        annotations:
+          summary: Ticket read failures above 20 percent
+          description: Check the application logs and the database dependency.
